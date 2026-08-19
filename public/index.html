@@ -23,7 +23,7 @@
             background-color: var(--bg-claro);
             color: var(--text-dark);
             min-height: 100vh;
-            padding: 3rem 1.5rem;
+            padding: 2rem 1.5rem;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -39,18 +39,12 @@
             filter: blur(80px);
         }
         .bg-orb-1 {
-            top: -15%;
-            left: -10%;
-            width: 50vw;
-            height: 50vw;
+            top: -15%; left: -10%; width: 50vw; height: 50vw;
             background: radial-gradient(circle, rgba(0, 156, 59, 0.15) 0%, transparent 70%);
             animation: floatOrb 15s ease-in-out infinite;
         }
         .bg-orb-2 {
-            bottom: -15%;
-            right: -10%;
-            width: 60vw;
-            height: 60vw;
+            bottom: -15%; right: -10%; width: 60vw; height: 60vw;
             background: radial-gradient(circle, rgba(0, 216, 80, 0.1) 0%, transparent 70%);
             animation: floatOrb 20s ease-in-out infinite reverse;
         }
@@ -60,38 +54,25 @@
             50% { transform: translateY(30px) scale(1.05); }
         }
 
-        /* Painel Cristal Clear */
-        .crystal-node {
-            background: var(--glass-bg);
-            backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
-            border: 1px solid var(--glass-border);
-            border-radius: 35px;
-            padding: 3rem;
-            box-shadow: 0 10px 40px 0 rgba(0, 156, 59, 0.08);
+        /* Cabeçalho Externo */
+        .external-header {
             width: 100%;
             max-width: 1400px;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Cabeçalho */
-        .brand-header {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 2.5rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-            flex-wrap: wrap;
-            gap: 1.5rem;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            gap: 0.5rem;
         }
 
-        .title-group { display: flex; align-items: center; gap: 1.2rem; }
+        .title-group { 
+            display: flex; 
+            align-items: center; 
+            gap: 1.2rem; 
+        }
 
         .status-pulse {
-            width: 14px;
-            height: 14px;
+            width: 14px; height: 14px;
             background-color: var(--verde-bandeira);
             border-radius: 50%;
             box-shadow: 0 0 15px var(--verde-bandeira);
@@ -104,30 +85,43 @@
             100% { box-shadow: 0 0 0 0 rgba(0, 156, 59, 0); }
         }
 
-        .brand-logo {
-            max-height: 55px;
-            width: auto;
-            object-fit: contain;
+        .brand-logo { max-height: 55px; width: auto; object-fit: contain; }
+        h2 { font-size: 1.1rem; color: var(--text-muted); font-weight: 500; margin-left: 2.2rem; }
+
+        /* Painel Cristal Clear */
+        .crystal-node {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 10px 40px 0 rgba(0, 156, 59, 0.08);
+            width: 100%;
+            max-width: 1400px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
         }
 
-        h2 { font-size: 1.1rem; color: var(--text-muted); font-weight: 400; margin-top: 0.5rem; }
-
-        /* Controles (Busca + Upload) */
+        /* Controles (Busca à Esquerda e Ampliada) */
         .actions-group { 
             display: flex; 
-            gap: 1rem; 
             align-items: center; 
-            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            width: 100%;
         }
 
         .search-box {
-            padding: 0.8rem 1.5rem;
+            padding: 0.9rem 1.5rem;
             border-radius: 30px;
             border: 1px solid rgba(0,0,0,0.1);
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.8);
             color: var(--text-dark);
-            font-size: 0.95rem;
-            width: 320px;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 600px; /* Bem mais espaçosa */
             outline: none;
             transition: all 0.3s ease;
             box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
@@ -142,32 +136,12 @@
 
         .search-box::placeholder { color: #94A3B8; }
 
-        .upload-btn {
-            background: linear-gradient(135deg, var(--verde-bandeira), #007A2E);
-            color: white;
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            border: 1px solid rgba(255,255,255,0.2);
-            box-shadow: 0 8px 20px rgba(0, 156, 59, 0.25);
-            transition: all 0.4s ease;
-            display: inline-block;
-        }
-
-        .upload-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(0, 156, 59, 0.35);
-        }
-        input[type="file"] { display: none; }
-
-        /* Tabela Cristal */
+        /* Tabela Cristal - Reduzido o padding para exibir mais itens */
         .table-wrapper {
             width: 100%;
             overflow-y: auto;
-            max-height: 60vh;
-            border-radius: 20px;
+            flex-grow: 1;
+            border-radius: 15px;
             border: 1px solid var(--glass-border);
             background: rgba(255, 255, 255, 0.6);
             box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5);
@@ -184,11 +158,11 @@
         }
 
         .crystal-table th {
-            background: rgba(248, 250, 252, 0.85);
+            background: rgba(248, 250, 252, 0.95);
             backdrop-filter: blur(10px);
-            padding: 1.2rem;
+            padding: 1rem 1.2rem;
             color: var(--text-muted);
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -199,51 +173,117 @@
         }
 
         .crystal-table td {
-            padding: 1.2rem;
+            padding: 0.8rem 1.2rem; /* Espaço reduzido para mostrar mais registros */
             border-bottom: 1px solid rgba(0,0,0,0.03);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             transition: background 0.3s;
         }
 
-        .crystal-table tbody tr:hover td { background: rgba(255, 255, 255, 0.8); }
+        .crystal-table tbody tr:hover td { background: rgba(255, 255, 255, 0.9); }
 
-        /* Pílulas de Status */
         .badge {
-            padding: 0.4rem 1.2rem;
+            padding: 0.3rem 1rem;
             border-radius: 30px;
             font-size: 0.75rem;
             font-weight: 700;
             display: inline-block;
-            backdrop-filter: blur(5px);
         }
         .badge.success { background: rgba(0, 156, 59, 0.1); color: var(--verde-bandeira); border: 1px solid rgba(0, 156, 59, 0.2); }
         .badge.alert { background: rgba(229, 62, 62, 0.1); color: var(--red-alert); border: 1px solid rgba(229, 62, 62, 0.2); }
 
         #emptyState {
             text-align: center;
-            padding: 5rem 2rem;
+            padding: 4rem 2rem;
             color: var(--text-muted);
             font-size: 1.1rem;
             font-weight: 500;
         }
 
-        /* Toast Notificação */
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--text-dark);
-            color: white;
-            padding: 1rem 2.5rem;
-            border-radius: 50px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            font-weight: 500;
-            transform: translateY(100px);
-            opacity: 0;
-            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-            z-index: 1000;
+        /* Controles de Paginação */
+        .pagination-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+            gap: 1rem;
         }
-        .toast.show { transform: translateY(0); opacity: 1; }
+
+        .page-size-control {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .select-box {
+            padding: 0.4rem 0.8rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--text-dark);
+            outline: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .page-navigation {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0,0,0,0.1);
+            padding: 0.5rem 0.9rem;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+        
+        .page-btn.jump-btn { color: var(--text-muted); font-weight: 500; }
+
+        .page-btn:not(:disabled):hover {
+            background: var(--verde-bandeira);
+            color: white;
+            border-color: var(--verde-bandeira);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: transparent;
+        }
+
+        #pageInfo {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            margin: 0 0.5rem;
+            text-align: center;
+        }
+
+        /* Otimizações Mobile */
+        @media (max-width: 768px) {
+            body { padding: 1.5rem 1rem; }
+            .crystal-node { padding: 1rem; border-radius: 20px; }
+            .brand-logo { max-height: 45px; }
+            h2 { margin-left: 0; margin-top: 0.5rem; font-size: 1rem; }
+            .search-box { max-width: 100%; font-size: 0.9rem; padding: 0.8rem 1.2rem; }
+            .crystal-table th, .crystal-table td { padding: 0.8rem 0.6rem; font-size: 0.8rem; }
+            .pagination-panel { flex-direction: column; justify-content: center; }
+            .page-navigation { justify-content: center; }
+            .badge { padding: 0.3rem 0.6rem; font-size: 0.7rem; }
+        }
 
     </style>
 </head>
@@ -252,27 +292,22 @@
 <div class="bg-orb-1"></div>
 <div class="bg-orb-2"></div>
 
+<!-- Cabeçalho Externo -->
+<div class="external-header">
+    <div class="title-group">
+        <div class="status-pulse"></div>
+        <img src="fundo-transparente-AUMED-logo-oficial.png" alt="Logo AUMED" class="brand-logo">
+    </div>
+    <h2>Aumed Table - Mapeamento TISS/TUSS</h2>
+</div>
+
 <div class="crystal-node">
-    <div class="brand-header">
-        <div>
-            <div class="title-group">
-                <div class="status-pulse"></div>
-                <img src="fundo-transparente-AUMED-logo-oficial.png" alt="Logo AUMED" class="brand-logo">
-            </div>
-            <h2>Aumed Table - Mapeamento TISS/TUSS</h2>
-        </div>
-        
-        <!-- Controles unificados com IDs consistentes -->
-        <div class="actions-group">
-            <input type="text" id="searchInput" class="search-box" placeholder="Buscar por código ou descrição...">
-            
-            <div id="controlsPanel">
-                <label for="csvFileInput" class="upload-btn">Sincronizar CSV (Dev Mode)</label>
-                <input type="file" id="csvFileInput" accept=".csv">
-            </div>
-        </div>
+    <!-- Ações (Apenas Busca) -->
+    <div class="actions-group">
+        <input type="text" id="searchInput" class="search-box" placeholder="Buscar por código ou descrição...">
     </div>
 
+    <!-- Tabela -->
     <div class="table-wrapper">
         <table class="crystal-table" id="procedimentosTable">
             <thead>
@@ -289,27 +324,55 @@
         </table>
         <div id="emptyState">Conectando ao núcleo Aumed Table...</div>
     </div>
-</div>
 
-<div class="toast" id="toastMsg">Base processada com sucesso!</div>
+    <!-- Paginação -->
+    <div class="pagination-panel" id="paginationPanel" style="display: none;">
+        <div class="page-size-control">
+            <label for="itemsPerPage">Exibir:</label>
+            <select id="itemsPerPage" class="select-box">
+                <option value="30" selected>30</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+                <option value="500">500</option>
+            </select>
+        </div>
+        
+        <div class="page-navigation">
+            <button id="btnPrev30" class="page-btn jump-btn" title="Voltar 30 páginas" disabled>&laquo; 30</button>
+            <button id="btnPrev10" class="page-btn jump-btn" title="Voltar 10 páginas" disabled>&lsaquo; 10</button>
+            <button id="btnPrev" class="page-btn" disabled>Anterior</button>
+            
+            <span id="pageInfo">Pág 1/1</span>
+            
+            <button id="btnNext" class="page-btn" disabled>Próxima</button>
+            <button id="btnNext10" class="page-btn jump-btn" title="Avançar 10 páginas" disabled>10 &rsaquo;</button>
+            <button id="btnNext30" class="page-btn jump-btn" title="Avançar 30 páginas" disabled>30 &raquo;</button>
+        </div>
+    </div>
+</div>
 
 <script>
     const tableBody = document.getElementById('tableBody');
     const emptyState = document.getElementById('emptyState');
-    const fileInput = document.getElementById('csvFileInput');
     const searchInput = document.getElementById('searchInput');
-    const toastMsg = document.getElementById('toastMsg');
-    const controlsPanel = document.getElementById('controlsPanel');
+    const paginationPanel = document.getElementById('paginationPanel');
+    
+    // Controles de Paginação
+    const btnPrev30 = document.getElementById('btnPrev30');
+    const btnPrev10 = document.getElementById('btnPrev10');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const btnNext10 = document.getElementById('btnNext10');
+    const btnNext30 = document.getElementById('btnNext30');
+    const pageInfo = document.getElementById('pageInfo');
+    const selectItemsPerPage = document.getElementById('itemsPerPage');
 
     let dadosGlobais = [];
-    let debounceTimer; // Variável para controlar o tempo da digitação
-
-    // Identifica se está rodando no localhost ou em produção (Vercel)
-    const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    
-    if (!isLocalhost && controlsPanel) {
-        controlsPanel.style.display = 'none';
-    }
+    let dadosFiltrados = [];
+    let debounceTimer; 
+    let paginaAtual = 1;
+    let totalPaginas = 1;
+    let itensPorPagina = 30;
 
     async function carregarDadosEstaticos() {
         try {
@@ -319,7 +382,8 @@
             const dados = await res.json();
             if (dados && dados.length > 0) {
                 dadosGlobais = dados;
-                renderizar(dadosGlobais);
+                dadosFiltrados = [...dadosGlobais];
+                renderizarTabela();
             } else {
                 mostrarEmptyState();
             }
@@ -329,29 +393,43 @@
     }
 
     function mostrarEmptyState() {
-        emptyState.textContent = isLocalhost 
-            ? "Base cristalina. Suba seu arquivo CSV no ambiente local para gerar os dados." 
-            : "Sistema em implantação. Base de dados não encontrada.";
+        emptyState.textContent = "Base cristalina. Nenhum dado de auditoria localizado.";
+        paginationPanel.style.display = 'none';
     }
 
-    // NOVA FUNÇÃO RENDERIZAR: 10x mais rápida
-    function renderizar(dados) {
-        if (dados.length === 0) {
+    function atualizarBotoesPaginacao() {
+        btnPrev.disabled = paginaAtual === 1;
+        btnPrev10.disabled = paginaAtual <= 10;
+        btnPrev30.disabled = paginaAtual <= 30;
+        
+        btnNext.disabled = paginaAtual === totalPaginas;
+        btnNext10.disabled = paginaAtual + 10 > totalPaginas;
+        btnNext30.disabled = paginaAtual + 30 > totalPaginas;
+    }
+
+    function renderizarTabela() {
+        if (dadosFiltrados.length === 0) {
             tableBody.innerHTML = '';
             emptyState.style.display = 'block';
             emptyState.textContent = "Nenhum procedimento encontrado na busca.";
+            paginationPanel.style.display = 'none';
             return;
         }
 
         emptyState.style.display = 'none';
+        paginationPanel.style.display = 'flex';
 
-        // OTIMIZAÇÃO: Limita a 200 linhas para não explodir a memória visual do navegador
-        const limiteVisual = 200;
-        const dadosExibidos = dados.slice(0, limiteVisual);
+        totalPaginas = Math.ceil(dadosFiltrados.length / itensPorPagina);
+        if (paginaAtual > totalPaginas) paginaAtual = totalPaginas;
+        if (paginaAtual < 1) paginaAtual = 1;
 
-        // OTIMIZAÇÃO: Cria o HTML na memória e injeta de uma vez só (blazing fast)
-        const htmlString = dadosExibidos.map(item => {
-            const isSemDePara = item.depara && item.depara.toLowerCase().includes("sem depara");
+        const inicio = (paginaAtual - 1) * itensPorPagina;
+        const fim = inicio + itensPorPagina;
+        const dadosPagina = dadosFiltrados.slice(inicio, fim);
+
+        const htmlString = dadosPagina.map(item => {
+            const deparaRaw = item.depara || '-';
+            const isSemDePara = deparaRaw.toLowerCase().includes("sem depara");
             const badgeClass = isSemDePara ? "badge alert" : "badge success";
             const deparaStatus = isSemDePara ? "Sem DePara" : "Com DePara";
 
@@ -361,104 +439,53 @@
                     <td>${item.descAsep || '-'}</td>
                     <td><strong>${item.benner || '-'}</strong></td>
                     <td>${item.descBenner || '-'}</td>
-                    <td><span class="${badgeClass}">${item.depara && item.depara !== '-' ? deparaStatus : '-'}</span></td>
+                    <td><span class="${badgeClass}">${deparaRaw !== '-' ? deparaStatus : '-'}</span></td>
                     <td><strong>${item.tiss || '-'}</strong></td>
                 </tr>
             `;
         }).join('');
 
         tableBody.innerHTML = htmlString;
+
+        pageInfo.textContent = `Pág. ${paginaAtual} de ${totalPaginas} (${dadosFiltrados.length} reg.)`;
+        atualizarBotoesPaginacao();
     }
 
-    // MOTOR DE BUSCA OTIMIZADO (COM DEBOUNCE)
+    // Eventos de Salto de Página
+    btnPrev.addEventListener('click', () => { paginaAtual--; renderizarTabela(); });
+    btnPrev10.addEventListener('click', () => { paginaAtual = Math.max(1, paginaAtual - 10); renderizarTabela(); });
+    btnPrev30.addEventListener('click', () => { paginaAtual = Math.max(1, paginaAtual - 30); renderizarTabela(); });
+
+    btnNext.addEventListener('click', () => { paginaAtual++; renderizarTabela(); });
+    btnNext10.addEventListener('click', () => { paginaAtual = Math.min(totalPaginas, paginaAtual + 10); renderizarTabela(); });
+    btnNext30.addEventListener('click', () => { paginaAtual = Math.min(totalPaginas, paginaAtual + 30); renderizarTabela(); });
+
+    selectItemsPerPage.addEventListener('change', (e) => {
+        itensPorPagina = parseInt(e.target.value);
+        paginaAtual = 1;
+        renderizarTabela();
+    });
+
+    // Filtro de Busca
     if (searchInput) {
         searchInput.addEventListener('input', function(e) {
-            // Cancela a busca anterior se o usuário ainda estiver digitando
             clearTimeout(debounceTimer);
-            
             const termo = e.target.value.toLowerCase();
             
-            // Aguarda 200ms após o usuário parar de digitar para rodar o filtro
             debounceTimer = setTimeout(() => {
                 if (termo === '') {
-                    renderizar(dadosGlobais);
-                    return;
-                }
-
-                const dadosFiltrados = dadosGlobais.filter(item => {
-                    return (item.asep && item.asep.toLowerCase().includes(termo)) ||
-                           (item.descAsep && item.descAsep.toLowerCase().includes(termo)) ||
-                           (item.benner && item.benner.toLowerCase().includes(termo)) ||
-                           (item.descBenner && item.descBenner.toLowerCase().includes(termo));
-                });
-
-                renderizar(dadosFiltrados);
-            }, 200); 
-        });
-    }
-
-    if (fileInput) {
-        fileInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-
-            emptyState.style.display = 'block';
-            emptyState.textContent = "Decodificando dados...";
-            tableBody.innerHTML = '';
-
-            const reader = new FileReader();
-            
-            reader.onload = async function(evt) {
-                const text = evt.target.result;
-                const rows = text.split('\n');
-                const dados = [];
-
-                const separador = rows[0].includes(';') ? ';' : ',';
-
-                for (let i = 1; i < rows.length; i++) {
-                    const rowText = rows[i].trim();
-                    if (!rowText) continue;
-
-                    const cols = rowText.split(separador);
-                    if (cols.length >= 2) {
-                        dados.push({
-                            asep: cols[0] ? cols[0].trim() : '-',
-                            descAsep: cols[1] ? cols[1].trim() : '-',
-                            benner: cols[2] ? cols[2].trim() : '-',
-                            descBenner: cols[3] ? cols[3].trim() : '-',
-                            depara: cols[4] ? cols[4].trim() : '-',
-                            tiss: cols[5] ? cols[5].trim() : '-'
-                        });
-                    }
-                }
-
-                if (dados.length === 0) {
-                    alert("Erro: O arquivo CSV parece estar vazio ou num formato irreconhecível.");
-                    emptyState.textContent = "Falha ao processar o CSV.";
-                    fileInput.value = '';
-                    return;
-                }
-
-                try {
-                    await fetch('/api/gerar-base', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(dados)
+                    dadosFiltrados = [...dadosGlobais];
+                } else {
+                    dadosFiltrados = dadosGlobais.filter(item => {
+                        return (item.asep && item.asep.toLowerCase().includes(termo)) ||
+                               (item.descAsep && item.descAsep.toLowerCase().includes(termo)) ||
+                               (item.benner && item.benner.toLowerCase().includes(termo)) ||
+                               (item.descBenner && item.descBenner.toLowerCase().includes(termo));
                     });
-                    
-                    toastMsg.classList.add('show');
-                    setTimeout(() => toastMsg.classList.remove('show'), 4000);
-                    
-                    dadosGlobais = dados;
-                    renderizar(dadosGlobais);
-                    searchInput.value = '';
-                    fileInput.value = ''; 
-                } catch (err) {
-                    emptyState.textContent = "Erro de sincronização. O servidor local está rodando?";
                 }
-            };
-
-            reader.readAsText(file, 'ISO-8859-1');
+                paginaAtual = 1;
+                renderizarTabela();
+            }, 300);
         });
     }
 
