@@ -1,0 +1,23 @@
+{
+  "name": "tabela-conecta",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aloisioap/Tabela-Conecta.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aloisioap/Tabela-Conecta/issues"
+  },
+  "homepage": "https://github.com/aloisioap/Tabela-Conecta#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "full": "^1.0.1"
+  }
+}

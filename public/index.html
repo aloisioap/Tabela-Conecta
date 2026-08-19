@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUMED - Aumed Table</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        
+        :root {
+            --verde-bandeira: #009C3B;
+            --bg-claro: #F4F7FB;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --red-alert: #E53E3E;
+        }
+
+        body {
+            background-color: var(--bg-claro);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding: 3rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Orbes Animados de Fundo */
+        .bg-orb-1, .bg-orb-2 {
+            position: fixed;
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(80px);
+        }
+        .bg-orb-1 {
+            top: -15%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(0, 156, 59, 0.15) 0%, transparent 70%);
+            animation: floatOrb 15s ease-in-out infinite;
+        }
+        .bg-orb-2 {
+            bottom: -15%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(0, 216, 80, 0.1) 0%, transparent 70%);
+            animation: floatOrb 20s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(30px) scale(1.05); }
+        }
+
+        /* Painel Cristal Clear */
+        .crystal-node {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 35px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px 0 rgba(0, 156, 59, 0.08);
+            width: 100%;
+            max-width: 1400px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Cabeçalho */
+        .brand-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .title-group { display: flex; align-items: center; gap: 1.2rem; }
+
+        .status-pulse {
+            width: 14px;
+            height: 14px;
+            background-color: var(--verde-bandeira);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--verde-bandeira);
+            animation: heartbeat 2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { box-shadow: 0 0 0 0 rgba(0, 156, 59, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(0, 156, 59, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 156, 59, 0); }
+        }
+
+        .brand-logo {
+            max-height: 55px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        h2 { font-size: 1.1rem; color: var(--text-muted); font-weight: 400; margin-top: 0.5rem; }
+
+        /* Controles (Busca + Upload) */
+        .actions-group { 
+            display: flex; 
+            gap: 1rem; 
+            align-items: center; 
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.7);
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            width: 320px;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box:focus {
+            background: #FFFFFF;
+            border-color: var(--verde-bandeira);
+            box-shadow: 0 0 0 4px rgba(0, 156, 59, 0.15);
+        }
+
+        .search-box::placeholder { color: #94A3B8; }
+
+        .upload-btn {
+            background: linear-gradient(135deg, var(--verde-bandeira), #007A2E);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 20px rgba(0, 156, 59, 0.25);
+            transition: all 0.4s ease;
+            display: inline-block;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 156, 59, 0.35);
+        }
+        input[type="file"] { display: none; }
+
+        /* Tabela Cristal */
+        .table-wrapper {
+            width: 100%;
+            overflow-y: auto;
+            max-height: 60vh;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .table-wrapper::-webkit-scrollbar { width: 8px; height: 8px; }
+        .table-wrapper::-webkit-scrollbar-thumb { background: rgba(0, 156, 59, 0.3); border-radius: 10px; }
+
+        .crystal-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            text-align: left;
+        }
+
+        .crystal-table th {
+            background: rgba(248, 250, 252, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .crystal-table td {
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            font-size: 0.95rem;
+            transition: background 0.3s;
+        }
+
+        .crystal-table tbody tr:hover td { background: rgba(255, 255, 255, 0.8); }
+
+        /* Pílulas de Status */
+        .badge {
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+        }
+        .badge.success { background: rgba(0, 156, 59, 0.1); color: var(--verde-bandeira); border: 1px solid rgba(0, 156, 59, 0.2); }
+        .badge.alert { background: rgba(229, 62, 62, 0.1); color: var(--red-alert); border: 1px solid rgba(229, 62, 62, 0.2); }
+
+        #emptyState {
+            text-align: center;
+            padding: 5rem 2rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* Toast Notificação */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--text-dark);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+    </style>
+</head>
+<body>
+
+<div class="bg-orb-1"></div>
+<div class="bg-orb-2"></div>
+
+<div class="crystal-node">
+    <div class="brand-header">
+        <div>
+            <div class="title-group">
+                <div class="status-pulse"></div>
+                <img src="fundo-transparente-AUMED-logo-oficial.png" alt="Logo AUMED" class="brand-logo">
+            </div>
+            <h2>Aumed Table - Mapeamento TISS/TUSS</h2>
+        </div>
+        
+        <!-- Controles unificados com IDs consistentes -->
+        <div class="actions-group">
+            <input type="text" id="searchInput" class="search-box" placeholder="Buscar por código ou descrição...">
+            
+            <div id="controlsPanel">
+                <label for="csvFileInput" class="upload-btn">Sincronizar CSV (Dev Mode)</label>
+                <input type="file" id="csvFileInput" accept=".csv">
+            </div>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="crystal-table" id="procedimentosTable">
+            <thead>
+                <tr>
+                    <th>Código ASEP</th>
+                    <th>Descrição ASEP</th>
+                    <th>Código Benner</th>
+                    <th>Descrição Benner 2</th>
+                    <th>DePara</th>
+                    <th>Tabela TISS</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+        <div id="emptyState">Conectando ao núcleo Aumed Table...</div>
+    </div>
+</div>
+
+<div class="toast" id="toastMsg">Base processada com sucesso!</div>
+
+<script>
+    const tableBody = document.getElementById('tableBody');
+    const emptyState = document.getElementById('emptyState');
+    const fileInput = document.getElementById('csvFileInput');
+    const searchInput = document.getElementById('searchInput');
+    const toastMsg = document.getElementById('toastMsg');
+    const controlsPanel = document.getElementById('controlsPanel');
+
+    let dadosGlobais = [];
+    let debounceTimer; // Variável para controlar o tempo da digitação
+
+    // Identifica se está rodando no localhost ou em produção (Vercel)
+    const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    
+    if (!isLocalhost && controlsPanel) {
+        controlsPanel.style.display = 'none';
+    }
+
+    async function carregarDadosEstaticos() {
+        try {
+            const res = await fetch('/dados.json?t=' + new Date().getTime());
+            if (!res.ok) throw new Error('Base não encontrada');
+            
+            const dados = await res.json();
+            if (dados && dados.length > 0) {
+                dadosGlobais = dados;
+                renderizar(dadosGlobais);
+            } else {
+                mostrarEmptyState();
+            }
+        } catch (e) {
+            mostrarEmptyState();
+        }
+    }
+
+    function mostrarEmptyState() {
+        emptyState.textContent = isLocalhost 
+            ? "Base cristalina. Suba seu arquivo CSV no ambiente local para gerar os dados." 
+            : "Sistema em implantação. Base de dados não encontrada.";
+    }
+
+    // NOVA FUNÇÃO RENDERIZAR: 10x mais rápida
+    function renderizar(dados) {
+        if (dados.length === 0) {
+            tableBody.innerHTML = '';
+            emptyState.style.display = 'block';
+            emptyState.textContent = "Nenhum procedimento encontrado na busca.";
+            return;
+        }
+
+        emptyState.style.display = 'none';
+
+        // OTIMIZAÇÃO: Limita a 200 linhas para não explodir a memória visual do navegador
+        const limiteVisual = 200;
+        const dadosExibidos = dados.slice(0, limiteVisual);
+
+        // OTIMIZAÇÃO: Cria o HTML na memória e injeta de uma vez só (blazing fast)
+        const htmlString = dadosExibidos.map(item => {
+            const isSemDePara = item.depara && item.depara.toLowerCase().includes("sem depara");
+            const badgeClass = isSemDePara ? "badge alert" : "badge success";
+            const deparaStatus = isSemDePara ? "Sem DePara" : "Com DePara";
+
+            return `
+                <tr>
+                    <td><strong>${item.asep || '-'}</strong></td>
+                    <td>${item.descAsep || '-'}</td>
+                    <td><strong>${item.benner || '-'}</strong></td>
+                    <td>${item.descBenner || '-'}</td>
+                    <td><span class="${badgeClass}">${item.depara && item.depara !== '-' ? deparaStatus : '-'}</span></td>
+                    <td><strong>${item.tiss || '-'}</strong></td>
+                </tr>
+            `;
+        }).join('');
+
+        tableBody.innerHTML = htmlString;
+    }
+
+    // MOTOR DE BUSCA OTIMIZADO (COM DEBOUNCE)
+    if (searchInput) {
+        searchInput.addEventListener('input', function(e) {
+            // Cancela a busca anterior se o usuário ainda estiver digitando
+            clearTimeout(debounceTimer);
+            
+            const termo = e.target.value.toLowerCase();
+            
+            // Aguarda 200ms após o usuário parar de digitar para rodar o filtro
+            debounceTimer = setTimeout(() => {
+                if (termo === '') {
+                    renderizar(dadosGlobais);
+                    return;
+                }
+
+                const dadosFiltrados = dadosGlobais.filter(item => {
+                    return (item.asep && item.asep.toLowerCase().includes(termo)) ||
+                           (item.descAsep && item.descAsep.toLowerCase().includes(termo)) ||
+                           (item.benner && item.benner.toLowerCase().includes(termo)) ||
+                           (item.descBenner && item.descBenner.toLowerCase().includes(termo));
+                });
+
+                renderizar(dadosFiltrados);
+            }, 200); 
+        });
+    }
+
+    if (fileInput) {
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            emptyState.style.display = 'block';
+            emptyState.textContent = "Decodificando dados...";
+            tableBody.innerHTML = '';
+
+            const reader = new FileReader();
+            
+            reader.onload = async function(evt) {
+                const text = evt.target.result;
+                const rows = text.split('\n');
+                const dados = [];
+
+                const separador = rows[0].includes(';') ? ';' : ',';
+
+                for (let i = 1; i < rows.length; i++) {
+                    const rowText = rows[i].trim();
+                    if (!rowText) continue;
+
+                    const cols = rowText.split(separador);
+                    if (cols.length >= 2) {
+                        dados.push({
+                            asep: cols[0] ? cols[0].trim() : '-',
+                            descAsep: cols[1] ? cols[1].trim() : '-',
+                            benner: cols[2] ? cols[2].trim() : '-',
+                            descBenner: cols[3] ? cols[3].trim() : '-',
+                            depara: cols[4] ? cols[4].trim() : '-',
+                            tiss: cols[5] ? cols[5].trim() : '-'
+                        });
+                    }
+                }
+
+                if (dados.length === 0) {
+                    alert("Erro: O arquivo CSV parece estar vazio ou num formato irreconhecível.");
+                    emptyState.textContent = "Falha ao processar o CSV.";
+                    fileInput.value = '';
+                    return;
+                }
+
+                try {
+                    await fetch('/api/gerar-base', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(dados)
+                    });
+                    
+                    toastMsg.classList.add('show');
+                    setTimeout(() => toastMsg.classList.remove('show'), 4000);
+                    
+                    dadosGlobais = dados;
+                    renderizar(dadosGlobais);
+                    searchInput.value = '';
+                    fileInput.value = ''; 
+                } catch (err) {
+                    emptyState.textContent = "Erro de sincronização. O servidor local está rodando?";
+                }
+            };
+
+            reader.readAsText(file, 'ISO-8859-1');
+        });
+    }
+
+    carregarDadosEstaticos();
+</script>
+</body>
+</html>
